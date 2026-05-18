@@ -1,0 +1,21 @@
+<%= form_with(model: shipment, local: true) do |f| %>
+  <% if shipment.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(shipment.errors.count, "error") %> prohibited this shipment from being saved:</h2>
+
+      <ul>
+        <% shipment.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  
+  <%= f.hidden_field :status, value: "active" %>
+  
+  <div class="actions">
+    <%= f.submit "Confirm Booking", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+# Made with Bob

@@ -1,0 +1,54 @@
+<div>
+  <h3>Confirm Your Shipment</h3>
+</div>
+
+<div>
+  <p>Review your shipment details and confirm to activate:</p>
+  
+  <table class="table">
+    <tr>
+      <th>Flight Ident:</th>
+      <td><%= @shipment.ident %></td>
+    </tr>
+    <tr>
+      <th>Tracking Code:</th>
+      <td><%= @shipment.tracking_code %></td>
+    </tr>
+    <tr>
+      <th>Product:</th>
+      <td><%= @shipment.product %></td>
+    </tr>
+    <tr>
+      <th>Weight:</th>
+      <td><%= @shipment.weight %> kg</td>
+    </tr>
+    <tr>
+      <th>Dimensions (L x W x H):</th>
+      <td><%= @shipment.length %> x <%= @shipment.width %> x <%= @shipment.height %> cm</td>
+    </tr>
+    <tr>
+      <th>Number of Products:</th>
+      <td><%= @shipment.no_of_products %></td>
+    </tr>
+    <tr>
+      <th>CBM:</th>
+      <td><%= number_with_precision(@shipment.cbm, precision: 4) %></td>
+    </tr>
+    <tr>
+      <th>Service Level:</th>
+      <td><%= @shipment.service_level %></td>
+    </tr>
+    <tr>
+      <th>Quotation:</th>
+      <td><strong><%= number_to_currency(@shipment.quotation) %></strong></td>
+    </tr>
+  </table>
+
+  <%= render 'form', shipment: @shipment %>
+</div>
+
+<div>
+  <%= link_to 'Back to Shipments', shipments_path %>
+</div>
+
+# Made with Bob

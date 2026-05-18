@@ -1,0 +1,77 @@
+<div>
+  <h2>Shipment Details</h2>
+</div>
+
+<div>
+  <p id="notice"><%= notice %></p>
+
+  <table class="table">
+    <tr>
+      <th>Flight Ident:</th>
+      <td><%= @shipment.ident %></td>
+    </tr>
+    <tr>
+      <th>Tracking Code:</th>
+      <td><%= @shipment.tracking_code %></td>
+    </tr>
+    <tr>
+      <th>Product:</th>
+      <td><%= @shipment.product %></td>
+    </tr>
+    <tr>
+      <th>Weight:</th>
+      <td><%= @shipment.weight %> kg</td>
+    </tr>
+    <tr>
+      <th>Dimensions (L x W x H):</th>
+      <td><%= @shipment.length %> x <%= @shipment.width %> x <%= @shipment.height %> cm</td>
+    </tr>
+    <tr>
+      <th>Number of Products:</th>
+      <td><%= @shipment.no_of_products %></td>
+    </tr>
+    <tr>
+      <th>Origin:</th>
+      <td><%= @shipment.origin %></td>
+    </tr>
+    <tr>
+      <th>Destination:</th>
+      <td><%= @shipment.destination %></td>
+    </tr>
+    <tr>
+      <th>CBM:</th>
+      <td><%= number_with_precision(@shipment.cbm, precision: 4) %></td>
+    </tr>
+    <tr>
+      <th>Service Level:</th>
+      <td><%= @shipment.service_level %></td>
+    </tr>
+    <tr>
+      <th>Quotation:</th>
+      <td><strong><%= number_to_currency(@shipment.quotation) %></strong></td>
+    </tr>
+    <tr>
+      <th>Status:</th>
+      <td><%= @shipment.status %></td>
+    </tr>
+    <% if @shipment.etd.present? %>
+      <tr>
+        <th>Estimated Departure:</th>
+        <td><%= @shipment.etd.strftime("%Y-%m-%d %H:%M") %></td>
+      </tr>
+    <% end %>
+    <% if @shipment.eta.present? %>
+      <tr>
+        <th>Estimated Arrival:</th>
+        <td><%= @shipment.eta.strftime("%Y-%m-%d %H:%M") %></td>
+      </tr>
+    <% end %>
+  </table>
+</div>
+
+<div>
+  <%= link_to 'Edit', edit_shipment_path(@shipment), class: 'btn btn-primary' %>
+  <%= link_to 'Back to Shipments', shipments_path, class: 'btn btn-secondary' %>
+</div>
+
+# Made with Bob
