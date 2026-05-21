@@ -352,19 +352,46 @@ footer p {
 }
 
 /* Devise Forms */
-.devise-form {
-  max-width: 500px;
+.auth-container {
+  display: flex;
+  max-width: 1200px;
   margin: 2rem auto;
   background-color: white;
-  padding: 2rem;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  min-height: 600px;
+}
+
+.auth-image {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem;
+}
+
+.auth-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.devise-form {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .devise-form h2 {
   color: #2c3e50;
   margin-bottom: 1.5rem;
   text-align: center;
+  font-size: 2rem;
 }
 
 .devise-links {
@@ -375,6 +402,36 @@ footer p {
 .devise-links a {
   display: block;
   margin: 0.5rem 0;
+}
+
+/* Responsive Design for Auth Pages */
+@media (max-width: 968px) {
+  .auth-container {
+    flex-direction: column;
+  }
+
+  .auth-image {
+    min-height: 300px;
+  }
+
+  .devise-form {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-image {
+    min-height: 200px;
+    padding: 1rem;
+  }
+
+  .devise-form {
+    padding: 1.5rem;
+  }
+
+  .devise-form h2 {
+    font-size: 1.5rem;
+  }
 }
 
 /* Made with Bob */
